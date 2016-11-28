@@ -64,6 +64,7 @@ def partial1[A, B, C](a: A, f: (A,B) => C): B => C =
 
 1. 部分適用できるようになる
 2. 型推論のヒントになり、無名関数で型アノテーションが不要になる
+
 ```Scala
 // 配列内の要素を検索する多層関数をカリー化
 def findFirst[A](as: Array[A])(p: A => Boolean): Int = {
