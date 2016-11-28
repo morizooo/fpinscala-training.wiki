@@ -11,11 +11,56 @@
 ## 2.4.2 高階関数の作成
 
 # 2.5 多層関数：型の抽象化
+* 単層関数：1つの型のデータだけを操作する関数
+* 多層関数：どのような型でも動作する関数
 
 ## 2.5.1 多相関数の例 
+```scala
+// 配列内でStringを検索する単層関数
+def findFirst(ss: Array[String], key: String): Int = {
+    @annotation.tailrec
+    def loop(n: Int): Int =
+      if (n >= ss.length) -1
+      else if (ss(n) == key) n
+      else loop(n + 1)
+    loop(0)
+  }
+```
+
+```scala
+// 配列内の要素を検索する多層関数
+def findFirst[A](as: Array[A], p: A => Boolean): Int = {
+    @annotation.tailrec
+    def loop(n: Int): Int =
+      if (n >= as.length) -1
+      else if (p(as(n))) n
+      else loop(n + 1)
+    loop(0)
+  }
+```
 
 ## 2.5.2 無名関数を使った高階関数の呼び出し
+高階関数を呼び出す際に[無名関数](https://sites.google.com/site/scalajp/home/documentation/scala-by-example/chapter5/section1)を関数を使えば、一度しか使わない関数の名前を付けなくて済む、名前の衝突を考えなくて済む等便利になる
+
 
 # 2.6 型に従う実装
+```scala
+// 部分適用による高階関数
+def partial1[A, B, C](a: A, f: (A,B) => C): B => C =
+    (b: B) => f(a, b)
+```
+
+## カリー化/アンカリー化/部分適用について
+* カリー化：複数の引数をとる関数を、引数が「もとの関数の最初の引数」で戻り値が
+「もとの関数の残りの引数を取り結果を返す関数」であるような関数にすること（あるいはその関数のこと）である
+
+* アンカリー化：カリー化の逆で、引数が「もとの関数の最初の引数」で戻り値が
+「もとの関数の残りの引数を取り結果を返す関数」であるような関数を複数の引数をとる関数にすること
+
+* 部分適用：一部の引数を固定化して新しい関数を作り出すこと。
+間違えられやすいの概念なので(部分適用をカリー化という)注意する([参考](http://kmizu.hatenablog.com/entry/20130317/1363515568))
 
 # 2.7 まとめ
+* 再帰を使ってループを表現する方法
+* 多層関数について実装が型によって制限されること
+について確認した。
