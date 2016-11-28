@@ -24,7 +24,7 @@ def findFirst(ss: Array[String], key: String): Int = {
       else if (ss(n) == key) n
       else loop(n + 1)
     loop(0)
-  }
+}
 ```
 
 ```scala
@@ -36,7 +36,7 @@ def findFirst[A](as: Array[A], p: A => Boolean): Int = {
       else if (p(as(n))) n
       else loop(n + 1)
     loop(0)
-  }
+}
 ```
 
 ## 2.5.2 無名関数を使った高階関数の呼び出し
@@ -59,6 +59,26 @@ def partial1[A, B, C](a: A, f: (A,B) => C): B => C =
 
 * 部分適用：一部の引数を固定化して新しい関数を作り出すこと。
 間違えられやすいの概念なので(部分適用をカリー化という)注意する([参考](http://kmizu.hatenablog.com/entry/20130317/1363515568))
+
+カリー化のメリット
+
+1. 部分適用できるようになる
+2. 型推論のヒントになり、無名関数で型アノテーションが不要になる
+```Scala
+// 配列内の要素を検索する多層関数をカリー化
+def findFirst[A](as: Array[A])(p: A => Boolean): Int = {
+    @annotation.tailrec
+    def loop(n: Int): Int =
+      if (n >= as.length) -1
+      else if (p(as(n))) n
+      else loop(n + 1)
+    loop(0)
+}
+
+ findFirst(Array(7, 9, 13))(x => x == 13) で呼べるようになる
+```
+
+
 
 # 2.7 まとめ
 * 再帰を使ってループを表現する方法
