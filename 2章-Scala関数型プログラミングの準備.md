@@ -60,11 +60,10 @@ def partial1[A, B, C](a: A, f: (A,B) => C): B => C =
 * 部分適用：一部の引数を固定化して新しい関数を作り出すこと。
 間違えられやすいの概念なので(部分適用をカリー化という)注意する([参考](http://kmizu.hatenablog.com/entry/20130317/1363515568))
 
-カリー化のメリット
+### カリー化のメリット
 
-1. 部分適用できるようになる
-2. 型推論のヒントになり、無名関数で型アノテーションが不要になる
-
+* 部分適用できるようになる
+* 型推論のヒントになり、無名関数で型アノテーションが不要になる
 ```Scala
 // 配列内の要素を検索する多層関数をカリー化
 def findFirst[A](as: Array[A])(p: A => Boolean): Int = {
@@ -75,12 +74,10 @@ def findFirst[A](as: Array[A])(p: A => Boolean): Int = {
       else loop(n + 1)
     loop(0)
 }
-
- findFirst(Array(7, 9, 13))(x => x == 13) で呼べるようになる
+findFirst(Array(7, 9, 13))(x => x == 13) で呼べるようになる
 ```
-
-3. 関数合成との組み合わせが有効
-[参考](http://yuroyoro.hatenablog.com/entry/20120203/1328248662)
+* 関数合成との組み合わせが有効
+([参考](http://yuroyoro.hatenablog.com/entry/20120203/1328248662))
 
 
 # 2.7 まとめ
