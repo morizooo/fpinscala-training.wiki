@@ -79,6 +79,8 @@ def findFirst[A](as: Array[A])(p: A => Boolean): Int = {
  findFirst(Array(7, 9, 13))(x => x == 13) で呼べるようになる
 ```
 
+3. 関数合成との組み合わせが有効
+[参考](http://yuroyoro.hatenablog.com/entry/20120203/1328248662)
 
 
 # 2.7 まとめ
