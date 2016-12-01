@@ -194,7 +194,7 @@ public final class Fibonacci$ {
 jvmの命令周りで興味がある方はこちらもどうぞ。
 * [class内のメソッドだと末尾再帰最適化してくれない？（objectのメソッドだとOK）](http://komamitsu.hatenablog.com/entry/20120513/1336902933)
 * [lookupswitchとtableswitchの違い](http://mikamikuh.hatenablog.com/entry/2013/07/03/230712)
-  * scalaはアノテーションでtableswitchにならない場合はコンパイルで弾くことができる(使う機会はあまりなさそう笑)
+  * scalaはアノテーションでtableswitchにならない場合はコンパイルエラーを発生させることができる(使う機会はあまりなさそう笑)
 * [Java仮想マシン]
 (https://ja.wikipedia.org/wiki/Java%E4%BB%AE%E6%83%B3%E3%83%9E%E3%82%B7%E3%83%B3)
 
