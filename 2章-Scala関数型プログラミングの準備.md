@@ -39,7 +39,14 @@ def factorial(n: Int): Int = {
 }
 ```
 ## 2.4.2 高階関数の作成
-
+Int => Intといった形で引数に適用する関数を引数として受け取ることができる。
+下記のformatResultメソッドは高階関数と言える。
+```
+  def formatResult(name: String, n: Int, f: Int => Int) = { 
+    val msg = "The %s of %d is %d."
+    msg.format(name, n, f(n))
+}
+```
 # 2.5 多層関数：型の抽象化
 * 単層関数：1つの型のデータだけを操作する関数
 * 多層関数：どのような型でも動作する関数
