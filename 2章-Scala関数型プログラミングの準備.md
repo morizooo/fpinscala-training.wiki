@@ -291,6 +291,7 @@ f(1) // => 12
 について確認した。
 
 # 輪読会メモ
+* [ES2015での実装](https://github.com/to4iki/prefn)
 ## isSortedの実装
 ```scala
 @annotation.tailrec
