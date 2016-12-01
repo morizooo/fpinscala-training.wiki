@@ -21,6 +21,21 @@ def factorial(n: Int): Int = {
     * 末尾呼び出しを使ってループを記述する際には、通常は繰り返しのたびにコールスタックフレームを消費しないループとしてコンパイルされることが前提となる。
     * 繰り返しのたびにコールスタックフレームを消費すると、入力が大きい場合に StackOverflowErrorが発生することになる。
 
+まずは、問題を解いてみましょう。
+[EXERCISE 2.1]
+https://github.com/morizooo/fpinscala-training/blob/master/src/main/scala/Exercise2/Exercise2.scala
+
+
+  * 再帰関数を記述するときにそれが通知されるようにしたい場合は、 tailrec アノテーションを使ってコンパイラに認識させることができます。
+　　　  * このようにすると、関数の末 尾呼び出しを除去できない場合にコンパイルエラーが発生するようになります。
+```
+def factorial(n: Int): Int = { 
+ @annotation.tailrec
+  def go(n: Int, acc: Int): Int =
+   if (n <= 0) acc
+   else go(n-1, n*acc) go(n, 1)
+}
+```
 ## 2.4.2 高階関数の作成
 
 # 2.5 多層関数：型の抽象化
