@@ -289,3 +289,61 @@ f(1) // => 12
 * 再帰を使ってループを表現する方法
 * 多層関数について実装が型によって制限されること
 について確認した。
+
+# 輪読会メモ
+## isSortedの実装
+```scala
+@annotation.tailrec
+def isSorted[A](as: Seq[A], gt: (A, A) => Boolean): Boolean = {
+  as match {
+    case a :: Nil => true
+    case a :: b :: Nil => gt(b, a)
+    case a :: b :: tail => gt(b, a) && isSorted(tail, gt)
+  }
+}
+```
+```scala
+// ネタコード
+as.sortWith(gt).zipWithIndex.forall(x => x._1 == as(x._2))
+if(as.length < 2) true else as.sliding(2).forall(x => gt(x(0), x(1)))
+```
+## カリー化
+swift
+```swift
+func curry<A, B, C>(f: (A, B) -> C) -> A -> B -> C {
+    return { (a: A) -> B -> C in
+        { (b: B) -> C in f(a, b) }
+    }
+}
+
+let add: (Int, Int) -> Int = { $0 + $1 }
+let curried = curry(add)
+let add3 = curried(3)
+add3(1) // 4
+add3(2) // 5
+```
+
+## 関数合成
+core.clojureの実装
+```clojure
+(defn comp
+  "Takes a set of functions and returns a fn that is the composition
+  of those fns.  The returned fn takes a variable number of args,
+  applies the rightmost of fns to the args, the next
+  fn (right-to-left) to the result, etc."
+  {:added "1.0"
+   :static true}
+  ([] identity)
+  ([f] f)
+  ([f g] 
+     (fn 
+       ([] (f (g)))
+       ([x] (f (g x)))
+       ([x y] (f (g x y)))
+       ([x y z] (f (g x y z)))
+       ([x y z & args] (f (apply g x y z args)))))
+  ([f g & fs]
+     (reduce1 comp (list* f g fs))))
+```
+
+[参考になる資料](https://speakerdeck.com/yuroyoro/guan-shu-falsehua?slide=32)
