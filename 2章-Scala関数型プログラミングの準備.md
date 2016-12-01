@@ -22,8 +22,8 @@ def factorial(n: Int): Int = {
     * 繰り返しのたびにコールスタックフレームを消費すると、入力が大きい場合に StackOverflowErrorが発生することになる。
 
 まずは、問題を解いてみましょう。
-[EXERCISE 2.1]
-https://github.com/morizooo/fpinscala-training/blob/master/src/main/scala/Exercise2/Exercise2.scala
+([EXERCISE 2.1](https://github.com/morizooo/fpinscala-training/blob/master/src/main/scala/Exercise2/Exercise2.scala))
+
 
 
   * 再帰関数を記述するときにそれが通知されるようにしたい場合は、 tailrec アノテーションを使ってコンパイラに認識させることができます。
