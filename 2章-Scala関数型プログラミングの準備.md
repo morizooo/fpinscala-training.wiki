@@ -47,6 +47,78 @@ Int => Intといった形で引数に適用する関数を引数として受け�
     msg.format(name, n, f(n))
 }
 ```
+# 小ネタ:　末尾呼び出しの除去(最適化)がされているかどうか。
+
+
+末尾呼び出しの除去(最適化)がされていない場合。
+```
+object Fibonacci2 {
+  def main(args: Array[String]) {
+    println(fib(10))
+  }
+  //ダメな例　
+  // 末尾呼び出しではない。(関数を呼び出す以外のこと(足し算)をしている)
+  // ローカルな末尾再帰関数を使用していない
+  // 大きな値を与えるとスタックオーバーフローなどになる。
+  // @annotation.tailrecアノテーションをつけると末尾呼び出しを省略でない場合にコンパイルエラーとなる。
+  def fib(n: Int): Int = {
+    if (n == 0) 0
+    else if (n == 1) 1
+    else fib(n - 1) + fib(n - 2)
+  }
+}
+
+```
+以下、scalacした後にjavap-cをした場合。
+goto命令が存在し、コールスタックが消費されていることがわかる。
+※コールスタックについては後ほど説明。
+```
+SO38-61000:scalaTest m_dake$ javap -c Fibonacci2$.class
+Compiled from "Fibonacci2.scala"
+public final class Fibonacci2$ {
+  public static Fibonacci2$ MODULE$;
+
+  public static {};
+    Code:
+       0: new           #2                  // class Fibonacci2$
+       3: invokespecial #12                 // Method "<init>":()V
+       6: return
+
+  public void main(java.lang.String[]);
+    Code:
+       0: getstatic     #20                 // Field scala/Predef$.MODULE$:Lscala/Predef$;
+       3: aload_0
+       4: bipush        10
+       6: invokevirtual #24                 // Method fib:(I)I
+       9: invokestatic  #30                 // Method scala/runtime/BoxesRunTime.boxToInteger:(I)Ljava/lang/Integer;
+      12: invokevirtual #34                 // Method scala/Predef$.println:(Ljava/lang/Object;)V
+      15: return
+
+  public int fib(int);
+    Code:
+       0: iload_1
+       1: iconst_0
+       2: if_icmpne     9
+       5: iconst_0
+       6: goto          33
+       9: iload_1
+      10: iconst_1
+      11: if_icmpne     18
+      14: iconst_1
+      15: goto          33
+      18: aload_0
+      19: iload_1
+      20: iconst_1
+      21: isub
+      22: invokevirtual #24                 // Method fib:(I)I
+      25: aload_0
+      26: iload_1
+      27: iconst_2
+      28: isub
+      29: invokevirtual #24                 // Method fib:(I)I
+      32: iadd
+    
+```
 # 2.5 多層関数：型の抽象化
 * 単層関数：1つの型のデータだけを操作する関数
 * 多層関数：どのような型でも動作する関数
