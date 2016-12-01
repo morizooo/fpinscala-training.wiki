@@ -51,6 +51,7 @@ Int => Intといった形で引数に適用する関数を引数として受け�
 
 
 末尾呼び出しの除去(最適化)がされていない場合。
+対象コードは以下です。
 ```
 object Fibonacci2 {
   def main(args: Array[String]) {
@@ -71,7 +72,6 @@ object Fibonacci2 {
 ```
 以下、scalacした後にjavap-cをした場合。
 goto命令が存在し、コールスタックが消費されていることがわかる。
-※コールスタックについては後ほど説明。
 ```
 SO38-61000:scalaTest m_dake$ javap -c Fibonacci2$.class
 Compiled from "Fibonacci2.scala"
@@ -119,6 +119,72 @@ public final class Fibonacci2$ {
       32: iadd
     
 ```
+
+次に末尾呼び出しの除去(最適化)がされている場合。
+対象コードは以下です。
+```
+object Fibonacci {
+  def main(args: Array[String]) {
+    println(fib2(10))
+  }
+
+
+
+  //ローカルな末尾再帰関数を使用すること。
+  //終了条件定義からまず定める。
+  //合計値を求めるなら、accumulator、
+  // 今回のようにどこかの値を求めるのであれば、prev/curと定義する。
+  def fib2(n: Int): Int = {
+    @annotation.tailrec
+    def loop(n: Int, prev: Int, cur: Int): Int = {
+      if (n == 0) prev
+      else loop(n - 1, cur, prev + cur)
+    }
+    loop(n, 0, 1)
+  }
+}
+```
+
+goto命令がなく、コールスタックが消費されていないことがわかる。
+```
+SO38-61000:scalaTest m_dake$ javap -c Fibonacci$.class
+Compiled from "Fibonacci.scala"
+public final class Fibonacci$ {
+  public static Fibonacci$ MODULE$;
+
+  public static {};
+    Code:
+       0: new           #2                  // class Fibonacci$
+       3: invokespecial #12                 // Method "<init>":()V
+       6: return
+
+  public void main(java.lang.String[]);
+    Code:
+       0: getstatic     #20                 // Field scala/Predef$.MODULE$:Lscala/Predef$;
+       3: aload_0
+       4: bipush        10
+       6: invokevirtual #24                 // Method fib2:(I)I
+       9: invokestatic  #30                 // Method scala/runtime/BoxesRunTime.boxToInteger:(I)Ljava/lang/Integer;
+      12: invokevirtual #34                 // Method scala/Predef$.println:(Ljava/lang/Object;)V
+      15: return
+
+  public int fib2(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: iconst_0
+       3: iconst_1
+       4: invokespecial #41                 // Method loop$1:(III)I
+       7: ireturn
+}
+```
+jvmの命令周りで興味がある方はこちらもどうぞ。
+* [class内のメソッドだと末尾再帰最適化してくれない？（objectのメソッドだとOK）](http://komamitsu.hatenablog.com/entry/20120513/1336902933)
+* [lookupswitchとtableswitchの違い](http://mikamikuh.hatenablog.com/entry/2013/07/03/230712)
+  * scalaはアノテーションでtableswitchにならない場合はコンパイルで弾くことができる(使う機会はあまりなさそう笑)
+* [Java仮想マシン]
+(https://ja.wikipedia.org/wiki/Java%E4%BB%AE%E6%83%B3%E3%83%9E%E3%82%B7%E3%83%B3)
+
 # 2.5 多層関数：型の抽象化
 * 単層関数：1つの型のデータだけを操作する関数
 * 多層関数：どのような型でも動作する関数
