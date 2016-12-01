@@ -270,6 +270,20 @@ findFirst(Array(7, 9, 13))(x => x == 13) で呼べるようになる
 
 ## 関数合成
 * scalaの[ソース](https://github.com/scala/scala/blob/05016d9035ab9b1c866bd9f12fdd0491f1ea0cbb/src/library/scala/Function1.scala)
+```scala
+val add10 = (n:Int) => n+10
+val mult2 = (n:Int) => n*2
+val f = add10.andThen(mult2)
+val f = add10 andThen mult2
+f(1) // => 22
+
+val add10 = (n:Int) => n+10
+val mult2 = (n:Int) => n*2
+val f = add10.compose(mult2)
+val f = add10 compose mult2
+f(1) // => 12
+
+```
 
 # 2.7 まとめ
 * 再帰を使ってループを表現する方法
