@@ -268,7 +268,7 @@ findFirst(Array(7, 9, 13))(x => x == 13) で呼べるようになる
 * 関数合成との組み合わせが有効
 ([参考](http://yuroyoro.hatenablog.com/entry/20120203/1328248662))
 
-
+* scalaの[ソース](https://github.com/scala/scala/blob/05016d9035ab9b1c866bd9f12fdd0491f1ea0cbb/src/library/scala/Function1.scala)
 # 2.7 まとめ
 * 再帰を使ってループを表現する方法
 * 多層関数について実装が型によって制限されること
